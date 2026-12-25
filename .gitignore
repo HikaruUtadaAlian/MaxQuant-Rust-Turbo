@@ -1,0 +1,32 @@
+# Build outputs & native artifacts (never commit binaries!)
+**/bin/
+**/obj/
+**/target/
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+*.a
+*.o
+
+# Mass spectrometry raw/intermediate data & proprietary files
+*.raw
+*.RAW
+*.mzML
+*.mzXML
+*.wiff
+*.d
+*.apl
+*.apar
+*.res
+*.ind
+*.stat
+decompiled*
+
+# OS / IDE clutter
+.DS_Store
+._*
+*.swp
+.idea/
+.vscode/

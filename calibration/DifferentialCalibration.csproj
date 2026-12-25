@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>true</Optimize>
+    <Nullable>disable</Nullable>
+    <MaxQuantBin Condition="'$(MaxQuantBin)' == ''">$(MAXQUANT_BIN)</MaxQuantBin>
+  </PropertyGroup>
+
+  <Target Name="CheckMaxQuantBin" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(MaxQuantBin)' == '' Or !Exists('$(MaxQuantBin)/MsLib.dll')"
+           Text="Please set MAXQUANT_BIN=/path/to/MaxQuant/bin (official MaxQuant v2.7.x download from https://www.maxquant.org/) before building DifferentialCalibration." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="MqApi"><HintPath>$(MaxQuantBin)/MqApi.dll</HintPath></Reference>
+    <Reference Include="MqUtil"><HintPath>$(MaxQuantBin)/MqUtil.dll</HintPath></Reference>
+    <Reference Include="MsLib"><HintPath>$(MaxQuantBin)/MsLib.dll</HintPath></Reference>
+    <Reference Include="MaxQuantLibS"><HintPath>$(MaxQuantBin)/MaxQuantLibS.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
